@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<!--
+  to add work: put the file in media/ and change the src, the alt text and the caption below.
+  then run "node check.mjs" to catch missing files.
+-->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>video · omar’s visuals</title>
+<meta name="description" content="videography and event edits by omar.">
+<meta name="theme-color" content="#09080e">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="video">
+
+<div class="light" aria-hidden="true">
+  <canvas></canvas>
+</div>
+
+<header class="bar">
+  <button type="button" aria-expanded="false" aria-controls="menu"><span>omar’s visuals</span><span class="state">menu</span></button>
+</header>
+<nav id="menu" aria-label="pages">
+  <!-- the landing name again: opening the menu sends it to the four corners -->
+  <p class="name" aria-hidden="true"><i>om</i><i>ar’s</i><span><i>vis</i><i>uals</i></span></p>
+  <div>
+    <a href="index.html">home</a>
+    <a href="graphic-design.html">graphic design</a>
+    <a href="video.html">video</a>
+    <a href="events.html">events</a>
+    <a href="contact.html">contact</a>
+  </div>
+</nav>
+
+<main>
+  <h1 class="title">video</h1>
+  <div class="wall">
+    <figure class="w12"><div class="film"><video src="media/video-1.mp4" poster="media/video-1.webp" width="1280" height="720" controls loop playsinline preload="none"></video></div><figcaption>film title <span>videography</span></figcaption></figure>
+    <figure class="w4"><div class="film"><video src="media/video-2.mp4" poster="media/video-2.webp" width="720" height="1280" controls loop playsinline preload="none"></video></div><figcaption>edit title <span>event edit</span></figcaption></figure>
+    <figure class="w4"><div class="film"><video src="media/video-3.mp4" poster="media/video-3.webp" width="720" height="1280" controls loop playsinline preload="none"></video></div><figcaption>edit title <span>event edit</span></figcaption></figure>
+    <figure class="w4"><div class="film"><video src="media/video-4.mp4" poster="media/video-4.webp" width="720" height="1280" controls loop playsinline preload="none"></video></div><figcaption>film title <span>videography</span></figcaption></figure>
+  </div>
+</main>
+
+<script src="vendor/hazeglow.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

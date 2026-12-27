@@ -1,21 +1,22 @@
 const $ = (s, el = document) => el.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 
-/* light: one gradient, and each section moves it. tune these at hazeglow.dev/generator */
+/* light: one gradient, and each page moves it. tune these at hazeglow.dev/generator */
 const light = {
   ...hazeglow.DEFAULT_CONFIG,
   shape: "band", motion: "drift", speed: 1, warpScale: .9, softness: .85, rampDirection: 0, grain: .34, hover: .45,
-  palette: ["#7d47c4", "#5a27a3", "#38136f", "#1d093d", "#0d041b"], background: "#0b0414",
+  palette: ["#55468f", "#3b2d73", "#261b50", "#14102c", "#09080e"], background: "#09080e",
   center: [.44, .5], size: [1.4, .55], rotation: 308, warp: .4, effect: "none", effectSize: 8, effectAmount: 0,
 };
 const rooms = {
-  home:    { center: [.44, .5], size: [1.4, .55], rotation: 308, warp: .4 },
-  design:  { center: [.4, .36], size: [1.3, .6], rotation: 322, warp: .6, effect: "halftone", effectSize: 9, effectAmount: .4 },
-  video:   { center: [.6, .45], size: [1.4, .6],  rotation: 325, warp: .4, effect: "glass", effectSize: 44, effectAmount: .6 },
-  events:  { center: [.5, .4],  size: [1.4, .7],  rotation: 350, warp: .7, effect: "pixelate", effectSize: 18, effectAmount: .7 },
+  index: { center: [.44, .5], size: [1.4, .55], rotation: 308, warp: .4 },
+  "graphic-design": { center: [.4, .36], size: [1.3, .6], rotation: 322, warp: .6, effect: "halftone", effectSize: 9, effectAmount: .22 },
+  video: { center: [.6, .45], size: [1.4, .6],  rotation: 325, warp: .4, effect: "glass", effectSize: 44, effectAmount: .6 },
+  events: { center: [.5, .4],  size: [1.4, .7],  rotation: 350, warp: .7, effect: "pixelate", effectSize: 18, effectAmount: .7 },
   contact: { center: [.35, .6], size: [1.35, .5], rotation: 320, warp: .5 },
 };
-let room = "home";
+const here = document.body.dataset.page;
+let room = here;
 const mix = (a, b, t) => Array.isArray(a) ? a.map((v, i) => mix(v, b[i], t)) : a + (b - a) * t;
 
 function move(t) {
@@ -52,19 +53,23 @@ if (renderer) {
   renderer.ready.then((ok) => { if (!ok) return; fit(); canvas.classList.add("on"); requestAnimationFrame(frame); });
 }
 
-function enter(id) {
-  room = id;
-  $$(".light b").forEach((b) => b.classList.toggle("on", b.dataset.for === id));
-  if (renderer && still.matches) requestAnimationFrame(frame);
-}
-let current = "home";
-const seen = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) enter(current = e.target.id); }), { rootMargin: "-50% 0px" });
-$$("section").forEach((s) => seen.observe(s));
+/* the next page picks the light up where this one left it. storage can be blocked, and then it just starts fresh */
+const carried = ["center", "size", "rotation", "warp", "effect", "effectSize", "effectAmount"];
+addEventListener("pagehide", () => {
+  try { sessionStorage.light = JSON.stringify({ time, state: Object.fromEntries(carried.map((k) => [k, light[k]])) }); } catch {}
+});
+try {
+  const left = JSON.parse(sessionStorage.light);
+  time = left.time;
+  Object.assign(light, left.state);
+} catch { move(1); move(1); }
 
-/* pointing at a section on the landing previews its light */
+/* pointing at a page on the landing previews its light */
+const enter = (id) => { room = id; if (renderer && still.matches) requestAnimationFrame(frame); };
 $$(".index a").forEach((a) => {
-  for (const on of ["pointerenter", "focus"]) a.addEventListener(on, () => enter(a.hash.slice(1)));
-  for (const off of ["pointerleave", "blur"]) a.addEventListener(off, () => enter(current));
+  const id = a.getAttribute("href").replace(".html", "");
+  for (const on of ["pointerenter", "focus"]) a.addEventListener(on, () => enter(id));
+  for (const off of ["pointerleave", "blur"]) a.addEventListener(off, () => enter(here));
 });
 
 /* bar */
@@ -75,7 +80,8 @@ function menu(open) {
   $(".state").textContent = open ? "close" : "menu";
 }
 toggle.addEventListener("click", () => menu(!root.classList.contains("open")));
-$("#menu").addEventListener("click", () => menu(false));
+$("#menu").addEventListener("click", (e) => { if (!e.target.closest("a")) menu(false); });
+addEventListener("pageshow", () => { menu(false); enter(here); }); // the back button brings a page back as it was left
 addEventListener("keydown", (e) => { if (e.key === "Escape" && root.classList.contains("open")) { menu(false); toggle.focus(); } });
 
 /* films: a poster until pressed, then the browser's own player */

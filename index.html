@@ -1,126 +1,45 @@
 <!doctype html>
 <html lang="en">
-<!--
-  to add work: put the file in media/ and change the src, the alt text and the caption below.
-  then run "node check.mjs" to catch missing files.
--->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>omar’s visuals</title>
 <meta name="description" content="graphic design, video editing, videography and event coverage by omar.">
-<meta name="theme-color" content="#0b0414">
+<meta name="theme-color" content="#09080e">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-page="index">
 
-<!-- the moving light, with one arabic word per section inside it -->
 <div class="light" aria-hidden="true">
   <canvas></canvas>
-  <b lang="ar" dir="rtl" data-for="home" class="on">عمر</b>
-  <b lang="ar" dir="rtl" data-for="design">تصميم</b>
-  <b lang="ar" dir="rtl" data-for="video">حركة</b>
-  <b lang="ar" dir="rtl" data-for="events">فعاليات</b>
-  <b lang="ar" dir="rtl" data-for="contact">تواصل</b>
+  <b lang="ar" dir="rtl">عمر</b>
 </div>
 
 <header class="bar">
   <button type="button" aria-expanded="false" aria-controls="menu"><span>omar’s visuals</span><span class="state">menu</span></button>
 </header>
-<nav id="menu" aria-label="sections">
+<nav id="menu" aria-label="pages">
   <!-- the landing name again: opening the menu sends it to the four corners -->
   <p class="name" aria-hidden="true"><i>om</i><i>ar’s</i><span><i>vis</i><i>uals</i></span></p>
   <div>
-    <a href="#home">home <span lang="ar" dir="rtl" aria-hidden="true">عمر</span></a>
-    <a href="#design">graphic design <span lang="ar" dir="rtl" aria-hidden="true">تصميم</span></a>
-    <a href="#video">video <span lang="ar" dir="rtl" aria-hidden="true">حركة</span></a>
-    <a href="#events">events <span lang="ar" dir="rtl" aria-hidden="true">فعاليات</span></a>
-    <a href="#contact">contact <span lang="ar" dir="rtl" aria-hidden="true">تواصل</span></a>
+    <a href="index.html">home</a>
+    <a href="graphic-design.html">graphic design</a>
+    <a href="video.html">video</a>
+    <a href="events.html">events</a>
+    <a href="contact.html">contact</a>
   </div>
 </nav>
 
-<main>
-
-<section id="home">
+<main id="home">
   <h1 class="name">omar’s <span>visuals</span></h1>
   <p class="index">
-    <a href="#design">graphic design</a>
-    <a href="#video">video</a>
-    <a href="#events">events</a>
-    <a href="#contact">contact</a>
+    <a href="graphic-design.html">graphic design</a>
+    <a href="video.html">video</a>
+    <a href="events.html">events</a>
+    <a href="contact.html">contact</a>
   </p>
-</section>
-
-<section id="design">
-  <h2>graphic <span>design</span></h2>
-  <div class="wall">
-    <figure class="w7"><img src="media/design-1.webp" width="1120" height="1400" alt="placeholder" loading="lazy"><figcaption>project title <span>poster</span></figcaption></figure>
-    <figure class="w5"><img src="media/design-2.webp" width="1200" height="1200" alt="placeholder" loading="lazy"><figcaption>project title <span>social post</span></figcaption></figure>
-    <figure class="w12"><img src="media/design-3.webp" width="1600" height="900" alt="placeholder" loading="lazy"><figcaption>project title <span>brand identity</span></figcaption></figure>
-    <figure class="w5"><img src="media/design-4.webp" width="1200" height="1200" alt="placeholder" loading="lazy"><figcaption>project title <span>logo</span></figcaption></figure>
-    <figure class="w7"><img src="media/design-5.webp" width="1120" height="1400" alt="placeholder" loading="lazy"><figcaption>project title <span>flyer</span></figcaption></figure>
-  </div>
-</section>
-
-<section id="video">
-  <h2>video</h2>
-  <div class="wall">
-    <figure class="w12"><div class="film"><video src="media/video-1.mp4" poster="media/video-1.webp" width="1280" height="720" controls loop playsinline preload="none"></video></div><figcaption>film title <span>videography</span></figcaption></figure>
-    <figure class="w4"><div class="film"><video src="media/video-2.mp4" poster="media/video-2.webp" width="720" height="1280" controls loop playsinline preload="none"></video></div><figcaption>edit title <span>event edit</span></figcaption></figure>
-    <figure class="w4"><div class="film"><video src="media/video-3.mp4" poster="media/video-3.webp" width="720" height="1280" controls loop playsinline preload="none"></video></div><figcaption>edit title <span>event edit</span></figcaption></figure>
-    <figure class="w4"><div class="film"><video src="media/video-4.mp4" poster="media/video-4.webp" width="720" height="1280" controls loop playsinline preload="none"></video></div><figcaption>film title <span>videography</span></figcaption></figure>
-  </div>
-</section>
-
-<section id="events">
-  <h2>events</h2>
-  <article>
-    <h3>event name</h3><p>city, month year</p>
-    <div class="strip" tabindex="0" role="group" aria-label="frames from event name">
-      <img src="media/event-1-1.webp" width="1200" height="800" alt="placeholder" loading="lazy">
-      <img src="media/event-1-2.webp" width="640" height="800" alt="placeholder" loading="lazy">
-      <img src="media/event-1-3.webp" width="1200" height="800" alt="placeholder" loading="lazy">
-      <img src="media/event-1-4.webp" width="1200" height="800" alt="placeholder" loading="lazy">
-    </div>
-  </article>
-  <article>
-    <h3>event name</h3><p>city, month year</p>
-    <div class="strip" tabindex="0" role="group" aria-label="frames from event name">
-      <img src="media/event-2-1.webp" width="640" height="800" alt="placeholder" loading="lazy">
-      <img src="media/event-2-2.webp" width="1200" height="800" alt="placeholder" loading="lazy">
-      <img src="media/event-2-3.webp" width="1200" height="800" alt="placeholder" loading="lazy">
-      <img src="media/event-2-4.webp" width="640" height="800" alt="placeholder" loading="lazy">
-    </div>
-  </article>
-</section>
-
-<section id="contact">
-  <h2>contact</h2>
-  <div class="talk">
-    <div>
-      <p>message me on instagram.</p>
-      <a class="handle" href="https://www.instagram.com/omarsvisual/">@omarsvisual</a>
-    </div>
-    <div class="notes">
-      <h3>notes</h3>
-      <details open>
-        <summary>a name inside the light <time datetime="2026-12">december 2026</time></summary>
-        <p>the purple behind this page never sits still. it drifts on its own and leans toward your cursor.</p>
-        <p>my name in arabic is set inside it. you can only read it where the light passes. every section has its own word.</p>
-      </details>
-      <details>
-        <summary>note title <time>month year</time></summary>
-        <p>placeholder. write the note here.</p>
-      </details>
-      <details>
-        <summary>note title <time>month year</time></summary>
-        <p>placeholder. write the note here.</p>
-      </details>
-    </div>
-  </div>
-</section>
-
 </main>
+
 <script src="vendor/hazeglow.js"></script>
 <script src="script.js"></script>
 </body>

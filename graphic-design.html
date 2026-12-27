@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<!--
+  to add work: put the file in media/ and change the src, the alt text and the caption below.
+  then run "node check.mjs" to catch missing files.
+-->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>graphic design · omar’s visuals</title>
+<meta name="description" content="posters, logos, flyers and social posts by omar.">
+<meta name="theme-color" content="#09080e">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="graphic-design">
+
+<div class="light" aria-hidden="true">
+  <canvas></canvas>
+</div>
+
+<header class="bar">
+  <button type="button" aria-expanded="false" aria-controls="menu"><span>omar’s visuals</span><span class="state">menu</span></button>
+</header>
+<nav id="menu" aria-label="pages">
+  <!-- the landing name again: opening the menu sends it to the four corners -->
+  <p class="name" aria-hidden="true"><i>om</i><i>ar’s</i><span><i>vis</i><i>uals</i></span></p>
+  <div>
+    <a href="index.html">home</a>
+    <a href="graphic-design.html">graphic design</a>
+    <a href="video.html">video</a>
+    <a href="events.html">events</a>
+    <a href="contact.html">contact</a>
+  </div>
+</nav>
+
+<main>
+  <h1 class="title lock">graphic <span>design</span></h1>
+  <div class="wall">
+    <figure class="w7"><img src="media/design-1.webp" width="1120" height="1400" alt="placeholder" loading="lazy"><figcaption>project title <span>poster</span></figcaption></figure>
+    <figure class="w5"><img src="media/design-2.webp" width="1200" height="1200" alt="placeholder" loading="lazy"><figcaption>project title <span>social post</span></figcaption></figure>
+    <figure class="w12"><img src="media/design-3.webp" width="1600" height="900" alt="placeholder" loading="lazy"><figcaption>project title <span>brand identity</span></figcaption></figure>
+    <figure class="w5"><img src="media/design-4.webp" width="1200" height="1200" alt="placeholder" loading="lazy"><figcaption>project title <span>logo</span></figcaption></figure>
+    <figure class="w7"><img src="media/design-5.webp" width="1120" height="1400" alt="placeholder" loading="lazy"><figcaption>project title <span>flyer</span></figcaption></figure>
+  </div>
+</main>
+
+<script src="vendor/hazeglow.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
