@@ -57,6 +57,8 @@ img, video { display: block; width: 100%; height: auto }
 .lock span { margin-left: .62em } /* the d drops between the g and the p */
 main { padding-inline: var(--edge) }
 main:not(#home) { padding-bottom: 14svh }
+main:has(.wall, .strip) { background: linear-gradient(transparent 25svh, #09080eeb 85svh) } /* the light steps back so the work is the only color */
+.title + article { margin-top: 2.5rem }
 
 .index, figcaption, article > p, .talk > div > p { text-shadow: 0 0 .3em var(--night), 0 0 .6em var(--night) } /* keeps small text readable over the light */
 
@@ -68,15 +70,17 @@ main:not(#home) { padding-bottom: 14svh }
 
 /* work */
 .wall { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1.5rem var(--gap); align-items: end }
-.w4 { grid-column: span 4 } .w5 { grid-column: span 5 } .w7 { grid-column: span 7 } .w12 { grid-column: span 12 }
+.w4 { grid-column: span 4 } .w6 { grid-column: span 6 } .w12 { grid-column: span 12 }
 figcaption { padding-top: .35rem; display: flex; flex-wrap: wrap; column-gap: .5em; font-weight: 700; line-height: 1.1; letter-spacing: -.03em }
 figcaption span { font-weight: 400 }
 .film { position: relative }
 .film button { all: unset; position: absolute; inset: 0; display: flex; align-items: flex-end; padding: .1em .15em .4em; cursor: pointer; font-size: clamp(2.5rem, 5vw, 5rem); font-weight: 500; letter-spacing: -.06em; line-height: .7 }
 .film button:focus-visible { outline: 2px solid var(--paper); outline-offset: -6px }
 
-/* events */
-article + article { margin-top: 3.5rem }
+/* groups: a heading with a note, then a wall or a strip */
+article + article { margin-top: clamp(4rem, 9vw, 8rem) }
+article > .wall { grid-column: 1 / -1; margin-top: .6rem }
+.under { padding: .35rem 0 1.5rem; font-weight: 700; line-height: 1.1; letter-spacing: -.03em }
 article { display: grid; grid-template-columns: 1fr auto; align-items: baseline }
 h2 { font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 500; letter-spacing: -.055em; line-height: 1 }
 .strip { grid-column: 1 / -1; margin: .6rem calc(-1 * var(--edge)) 0; padding-inline: var(--edge); scroll-padding-inline: var(--edge); display: flex; gap: var(--gap); overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: thin }
@@ -94,9 +98,10 @@ summary::-webkit-details-marker { display: none }
 details p { margin-top: .6rem; max-width: 34em }
 
 @media (max-width: 760px) {
-  .w5, .w7 { grid-column: span 12 }
+  .w6 { grid-column: span 12 }
+  article { grid-template-columns: 1fr }
   .w4 { grid-column: span 6 }
-  .w4:last-child:nth-child(even) { grid-column: span 12 } /* an odd vertical film out fills the row */
+  .w12:first-child ~ .w4:last-child:nth-child(even) { grid-column: span 12 } /* an odd vertical film out fills the row */
   #menu div { font-size: min(13vw, 9svh) }
   .talk { grid-template-columns: 1fr }
   .name { font-size: 30vw }
@@ -105,5 +110,4 @@ details p { margin-top: .6rem; max-width: 34em }
   .talk { gap: 3rem }
   .handle { font-size: 15vw }
 }
-@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto } } /* pages cross-fade */
 @media (prefers-reduced-motion: reduce) { *, .open #menu div { transition: none !important } }
