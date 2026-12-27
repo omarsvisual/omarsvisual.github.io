@@ -68,15 +68,15 @@ $$(".index a").forEach((a) => {
 });
 
 /* bar */
-const bar = $(".bar"), toggle = $("button", bar);
+const root = document.documentElement, toggle = $(".bar button");
 function menu(open) {
-  bar.classList.toggle("open", open);
+  root.classList.toggle("open", open);
   toggle.setAttribute("aria-expanded", open);
-  $(".state", bar).textContent = open ? "close" : "menu";
+  $(".state").textContent = open ? "close" : "menu";
 }
-toggle.addEventListener("click", () => menu(!bar.classList.contains("open")));
-addEventListener("click", (e) => { if (!bar.contains(e.target) || e.target.closest("nav a")) menu(false); });
-addEventListener("keydown", (e) => { if (e.key === "Escape" && bar.classList.contains("open")) { menu(false); toggle.focus(); } });
+toggle.addEventListener("click", () => menu(!root.classList.contains("open")));
+$("#menu").addEventListener("click", () => menu(false));
+addEventListener("keydown", (e) => { if (e.key === "Escape" && root.classList.contains("open")) { menu(false); toggle.focus(); } });
 
 /* films: a poster until pressed, then the browser's own player */
 $$(".film video").forEach((v) => {

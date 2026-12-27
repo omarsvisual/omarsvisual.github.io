@@ -11,7 +11,7 @@
 }
 
 * { box-sizing: border-box; margin: 0 }
-html:has(.bar.open) { overflow: hidden }
+html.open { overflow: hidden }
 html { background: var(--night); scrollbar-color: var(--violet) var(--night) }
 body { color: var(--lilac); font: 500 clamp(1.125rem, 1rem + .35vw, 1.375rem)/1.25 "EB Garamond", Garamond, Georgia, serif; letter-spacing: -.02em; -webkit-font-smoothing: antialiased }
 a { color: inherit; text-decoration: none }
@@ -33,22 +33,31 @@ img, video { display: block; width: 100%; height: auto }
 .light [data-for=contact] { font-size: min(35vw, 60vh); translate: -.07em -.27em }
 .light b.on { opacity: 1 }
 
-/* bar */
-.bar { --open: calc(100vw - 2rem); position: fixed; z-index: 2; top: .5rem; left: 50%; translate: -50%; width: 17rem; max-height: calc(100svh - 1rem); overflow: hidden auto; display: grid; grid-template-rows: auto 0fr; background: var(--lilac); color: var(--night); border-radius: .375rem; transition: width .6s var(--ease), grid-template-rows .6s var(--ease) }
-.bar.open { width: var(--open); grid-template-rows: auto 1fr }
-.bar button { all: unset; box-sizing: border-box; width: 100%; padding: .6rem .9rem .7rem; display: flex; justify-content: space-between; cursor: pointer; font-weight: 600; letter-spacing: -.035em }
-.bar button:focus-visible, .bar a:focus-visible { outline: 2px solid var(--violet); outline-offset: -4px }
+/* bar and menu. the menu is a full window clipped down to the bar, and opening it removes the clip */
+.bar { position: fixed; z-index: 3; top: .5rem; left: 50%; translate: -50%; width: 17rem }
+.bar button { all: unset; box-sizing: border-box; width: 100%; padding: .6rem .9rem .7rem; display: flex; justify-content: space-between; cursor: pointer; background: var(--lilac); color: var(--night); border-radius: .375rem; font-weight: 600; letter-spacing: -.035em }
+.bar button:focus-visible, #menu a:focus-visible { outline: 2px solid var(--violet); outline-offset: -4px }
 .bar .state { color: #6b3fb0 }
-.bar nav { overflow: hidden; visibility: hidden; transition: visibility .6s }
-.bar.open nav { visibility: visible }
-.bar nav div { width: var(--open); margin-left: calc((100% - var(--open)) / 2); min-height: calc(100svh - 4rem); padding: .5rem .9rem 1.5rem; display: flex; flex-direction: column; justify-content: space-between }
-.bar nav a { display: flex; justify-content: space-between; align-items: center; font-size: min(15vw, 17svh); font-weight: 600; line-height: .9; letter-spacing: -.06em; transition: color .2s }
-.bar nav a span { font-size: .36em; font-weight: 400; line-height: 1 }
-.bar nav:hover a:not(:hover) { color: #a78fce }
+#menu { position: fixed; z-index: 2; inset: 0; height: 100svh; display: grid; place-items: center; background: var(--lilac); color: var(--night); visibility: hidden; clip-path: inset(.6rem calc(50% - 8.4rem) calc(100% - 3rem) round .375rem); transition: clip-path .7s var(--ease), visibility .7s }
+.open #menu { visibility: visible; clip-path: inset(0 round 0) }
+#menu > * { grid-area: 1 / 1 }
+#menu div { position: relative; width: min(6.6em, 100vw - 2 * var(--edge)); font-size: min(6.4vw, 13svh); opacity: 0; transition: opacity .2s }
+.open #menu div { opacity: 1; transition: opacity .4s .3s } /* after the letters have cleared the middle */
+#menu a { display: flex; justify-content: space-between; align-items: center; font-weight: 600; line-height: 1; letter-spacing: -.06em; transition: color .2s }
+#menu a span { font-size: .36em; font-weight: 400 }
+#menu div:hover a:not(:hover) { color: #a78fce }
+/* the corner distances are measured from the ink of the name */
+#menu .name { color: #b496e4 }
+#menu .name i { transition: translate .8s var(--ease); --x: calc(50vw - 1.13em - var(--edge)); --y: calc(50svh - .69em - var(--edge)) }
+.open #menu i:nth-of-type(1) { translate: calc(-1 * var(--x)) calc(-1 * var(--y)) }
+.open #menu i:nth-of-type(2) { translate: calc(var(--x) - .05em) calc(-1 * var(--y)) }
+.open #menu span i:nth-of-type(1) { translate: calc(-1 * var(--x)) var(--y) }
+.open #menu span i:nth-of-type(2) { translate: var(--x) var(--y) }
 
 /* titles: set tight enough that the lines lock together */
-h1, h2 { font-weight: 600; letter-spacing: -.065em; line-height: .655 }
-h1 span, h2 span { display: block }
+.name, h2 { font-weight: 600; letter-spacing: -.065em; line-height: .655 }
+.name > span, h2 span { display: block }
+.name i { display: inline-block; font-style: normal }
 #design h2 { line-height: .74 }
 #design h2 span { margin-left: .62em } /* the d drops between the g and the p */
 section { padding-inline: var(--edge) }
@@ -57,7 +66,7 @@ h2 { min-height: 86svh; display: flex; flex-direction: column; justify-content: 
 
 /* home */
 #home { min-height: 100svh; display: grid; place-items: center }
-h1 { font-size: clamp(6rem, 16vw, 17rem) }
+.name { font-size: clamp(6rem, 16vw, 17rem) }
 .index { position: absolute; left: var(--edge); right: var(--edge); top: calc(100svh - 3.25rem); display: flex; justify-content: space-between; letter-spacing: -.035em }
 .index a, .handle { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .4s var(--ease) }
 .index a:hover, .handle:hover { background-size: 100% 1px }
@@ -93,12 +102,13 @@ details p { margin-top: .6rem; max-width: 34em }
   .w5, .w7 { grid-column: span 12 }
   .w4 { grid-column: span 6 }
   .w4:last-child:nth-child(even) { grid-column: span 12 } /* an odd vertical film out fills the row */
-  .bar nav a { font-size: min(13vw, 17svh) }
+  #menu div { font-size: min(13vw, 9svh); width: 100%; padding-inline: var(--edge) }
   .talk { grid-template-columns: 1fr }
-  h1 { font-size: 36vw }
+  .name { font-size: 36vw }
+  #menu .name > i { --y: calc(50svh - .69em - 4rem) }
   h2 { min-height: 70svh; font-size: 28vw }
   .talk { gap: 3rem }
   .handle { font-size: 15vw }
 }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth } }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important } }
+@media (prefers-reduced-motion: reduce) { *, .open #menu div { transition: none !important } }
