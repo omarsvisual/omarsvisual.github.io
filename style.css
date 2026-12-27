@@ -58,9 +58,9 @@ img, video { display: block; width: 100%; height: auto }
 main { padding-inline: var(--edge) }
 main:not(#home) { padding-bottom: 14svh }
 main:has(.wall, .strip) { background: linear-gradient(transparent 25svh, #09080eeb 85svh) } /* the light steps back so the work is the only color */
-.title + article { margin-top: 2.5rem }
+.title + article, .intro + article { margin-top: 2.5rem }
 
-.index, figcaption, article > p, .talk > div > p { text-shadow: 0 0 .3em var(--night), 0 0 .6em var(--night) } /* keeps small text readable over the light */
+.index, .intro, figcaption, article > p, .talk > div > p { text-shadow: 0 0 .3em var(--night), 0 0 .6em var(--night) } /* keeps small text readable over the light */
 
 /* landing */
 #home { min-height: 100svh; display: grid; place-items: center }
@@ -69,20 +69,24 @@ main:has(.wall, .strip) { background: linear-gradient(transparent 25svh, #09080e
 .index a:hover, .handle:hover { background-size: 100% 1px }
 
 /* work */
-.wall { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1.5rem var(--gap); align-items: end }
-.w4 { grid-column: span 4 } .w6 { grid-column: span 6 } .w12 { grid-column: span 12 }
+.wall { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1.5rem var(--gap); align-items: start }
+.w3 { grid-column: span 3 } .w4 { grid-column: span 4 } .w6 { grid-column: span 6 } .w9 { grid-column: span 9 } .w12 { grid-column: span 12 }
 figcaption { padding-top: .35rem; display: flex; flex-wrap: wrap; column-gap: .5em; font-weight: 700; line-height: 1.1; letter-spacing: -.03em }
 figcaption span { font-weight: 400 }
+.w3 img { aspect-ratio: 4 / 5; object-fit: contain; object-position: left }
+/* a carousel scrolls in place. contain: size makes it take its height from the posters in its row */
+.reel { align-self: stretch; display: grid; grid-template-rows: 1fr auto }
+.reel div { contain: size; overflow-x: auto; scrollbar-width: thin }
+.reel img { width: auto; min-width: 100%; max-width: none; height: 100%; object-fit: cover }
 .film { position: relative }
 .film button { all: unset; position: absolute; inset: 0; display: flex; align-items: flex-end; padding: .1em .15em .4em; cursor: pointer; font-size: clamp(2.5rem, 5vw, 5rem); font-weight: 500; letter-spacing: -.06em; line-height: .7 }
 .film button:focus-visible { outline: 2px solid var(--paper); outline-offset: -6px }
 
 /* groups: a heading with a note, then a wall or a strip */
-article + article { margin-top: clamp(4rem, 9vw, 8rem) }
+article + article { margin-top: clamp(3.5rem, 6vw, 5.5rem) }
 article > .wall { grid-column: 1 / -1; margin-top: .6rem }
-.under { padding: .35rem 0 1.5rem; font-weight: 700; line-height: 1.1; letter-spacing: -.03em }
 article { display: grid; grid-template-columns: 1fr auto; align-items: baseline }
-h2 { font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 500; letter-spacing: -.055em; line-height: 1 }
+h2 { font-size: clamp(1.75rem, 3vw, 2.75rem); font-weight: 500; letter-spacing: -.055em; line-height: 1 }
 .strip { grid-column: 1 / -1; margin: .6rem calc(-1 * var(--edge)) 0; padding-inline: var(--edge); scroll-padding-inline: var(--edge); display: flex; gap: var(--gap); overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: thin }
 .strip img { height: clamp(16rem, 62svh, 40rem); width: auto; flex: none; scroll-snap-align: start }
 
@@ -98,7 +102,9 @@ summary::-webkit-details-marker { display: none }
 details p { margin-top: .6rem; max-width: 34em }
 
 @media (max-width: 760px) {
-  .w6 { grid-column: span 12 }
+  .w3 { grid-column: span 6 }
+  .w6, .w9, .w3:has(+ .w9) { grid-column: span 12 } /* a poster before a carousel would sit alone */
+  .reel div { contain: none; aspect-ratio: 1 }
   article { grid-template-columns: 1fr }
   .w4 { grid-column: span 6 }
   .w12:first-child ~ .w4:last-child:nth-child(even) { grid-column: span 12 } /* an odd vertical film out fills the row */
